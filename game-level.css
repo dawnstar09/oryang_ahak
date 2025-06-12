@@ -1,0 +1,106 @@
+/* 폰트 정의 */
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('fonts/Paperlogy-6SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+.game-level-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: 'Paperlogy', sans-serif;
+}
+
+.level-selection {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.level-title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.ranking-display {
+    margin-bottom: 2rem;
+}
+
+.ranking-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.ranking-tab {
+    padding: 0.5rem 2rem;
+    border: none;
+    background: #f0f0f0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.ranking-tab.active {
+    background: #007bff;
+    color: white;
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.ranking-table th,
+.ranking-table td {
+    padding: 0.8rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.ranking-table th {
+    background: #f8f9fa;
+    font-weight: bold;
+}
+
+.level-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.level-btn {
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.level-btn:nth-child(1) {
+    background: #28a745;
+    color: white;
+}
+
+.level-btn:nth-child(2) {
+    background: #ffc107;
+    color: #333;
+}
+
+.level-btn:nth-child(3) {
+    background: #dc3545;
+    color: white;
+}
+
+.level-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+} 

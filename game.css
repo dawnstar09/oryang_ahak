@@ -1,0 +1,102 @@
+/* 폰트 정의 */
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('fonts/Paperlogy-6SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: 'Paperlogy', sans-serif;
+}
+
+.timer {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.game-content {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.bingo-board {
+    flex: 1;
+    display: grid;
+    gap: 4px;
+    background: #eee;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.bingo-cell {
+    aspect-ratio: 1;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 4px;
+}
+
+.bingo-cell:hover {
+    background: #f8f9fa;
+}
+
+.bingo-cell.selected {
+    background: #ff6b6b;
+    color: white;
+}
+
+.word-meanings {
+    width: 300px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.word-meanings h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.meanings-list {
+    list-style: none;
+    padding: 0;
+}
+
+.meanings-list li {
+    padding: 0.8rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.meanings-list li.completed {
+    text-decoration: line-through;
+    color: #666;
+}
+
+/* 난이도별 빙고판 크기 */
+.bingo-board.easy {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.bingo-board.medium {
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.bingo-board.hard {
+    grid-template-columns: repeat(9, 1fr);
+} 

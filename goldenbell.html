@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>골든벨 게임</title>
+    <link rel="stylesheet" href="goldenbell.css">
+</head>
+<body>
+    <!-- 홈페이지와 동일한 상단 네비게이션 -->
+    <nav class="banner">
+        <div class="logo">오량 어학사전</div>
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="location.href='index.html'">홈</button>
+            <button class="nav-btn active" onclick="location.href='goldenbell.html'">골든벨</button>
+            <button class="nav-btn" onclick="navigateWithAuth('game-level.html')">단어 게임</button>
+            <button class="nav-btn" onclick="navigateWithAuth('attendance.html')">출석체크</button>
+            <button class="nav-btn">어학사전</button>
+        </div>
+        <button class="login-btn" onclick="showLoginModal()">로그인</button>
+    </nav>
+
+    <!-- 로그인 모달 -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>로그인</h2>
+            <input type="password" id="admin-password" placeholder="비밀번호를 입력하세요" maxlength="4">
+            <div class="modal-buttons">
+                <button onclick="loginAdmin()">로그인</button>
+                <button onclick="closeAdminModal()">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 디데이 화면 -->
+        <div id="countdown-screen" class="countdown-screen">
+            <div class="countdown-content">
+                <h1 class="countdown-title">🎯 골든벨 대회</h1>
+                <div class="countdown-subtitle">2025년 7월 15일까지</div>
+                
+                <div class="countdown-timer">
+                    <div class="countdown-item">
+                        <span id="days" class="countdown-number">000</span>
+                        <span class="countdown-label">일</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours" class="countdown-number">00</span>
+                        <span class="countdown-label">시간</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes" class="countdown-number">00</span>
+                        <span class="countdown-label">분</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds" class="countdown-number">00</span>
+                        <span class="countdown-label">초</span>
+                    </div>
+                </div>
+                
+                <div class="countdown-message">
+                    <p>골든벨 대회가 시작될 때까지 기다려주세요!</p>
+                    <p>대회 당일에는 단어 실력을 뽐내보세요! 🏆</p>
+                </div>
+                
+                <!-- 운영자 전용 버튼 -->
+                <div class="admin-section">
+                    <button id="admin-button" class="admin-button" onclick="showAdminLogin()">
+                        🔧 운영자 전용
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 관리자 로그인 모달 -->
+        <div id="admin-modal" class="modal">
+            <div class="modal-content">
+                <h2>관리자 로그인</h2>
+                <input type="password" id="admin-password" placeholder="비밀번호를 입력하세요" maxlength="4">
+                <div class="modal-buttons">
+                    <button onclick="loginAdmin()">로그인</button>
+                    <button onclick="closeAdminModal()">취소</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 게임 화면 -->
+        <div id="game-screen" class="game-screen" style="display: none;">
+            <div class="game-header">
+                <h1 id="game-title">골든벨 게임</h1>
+                <div class="progress-info">
+                    <span id="question-counter">문제 1/20</span>
+                    <span id="score-display">점수: 0점</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-type" id="question-type">오지선다</div>
+                <div class="question-text" id="question-text">문제가 여기에 표시됩니다.</div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- 옵션들이 여기에 동적으로 추가됩니다 -->
+                </div>
+                
+                <div class="short-answer-container" id="short-answer-container" style="display: none;">
+                    <input type="text" id="answer-input" placeholder="답을 입력하세요" maxlength="20">
+                    <button onclick="submitAnswer()">제출</button>
+                </div>
+            </div>
+
+            <div class="result-container" id="result-container" style="display: none;">
+                <div class="result-message" id="result-message"></div>
+                <button onclick="nextQuestion()" id="next-button">다음 문제</button>
+            </div>
+
+            <div class="final-result" id="final-result" style="display: none;">
+                <h2>🎉 게임 완료!</h2>
+                <div class="final-score">
+                    <p>최종 점수: <span id="final-score">0</span>점</p>
+                    <p>정답률: <span id="accuracy">0</span>%</p>
+                    <p>등급: <span id="grade">C</span></p>
+                </div>
+                <button onclick="restartGame()">다시 시작</button>
+                <button onclick="goHome()">홈으로</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="goldenbell.js"></script>
+</body>
+</html> 
