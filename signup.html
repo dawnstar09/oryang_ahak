@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - 오량 어학사전</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #f8faf8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .signup-box {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(44, 125, 102, 0.10);
+            padding: 2.5rem 2rem 2rem 2rem;
+            max-width: 350px;
+            width: 100%;
+            text-align: center;
+        }
+        .signup-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2E7D66;
+            margin-bottom: 1.5rem;
+        }
+        .signup-input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1rem;
+            border: 1.5px solid #DFF0E9;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .signup-input:focus {
+            border-color: #2E7D66;
+        }
+        .signup-btn {
+            width: 100%;
+            background: #2E7D66;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.9rem 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            transition: background 0.2s;
+        }
+        .signup-btn:hover {
+            background: #014B40;
+        }
+        .signup-link {
+            color: #2E7D66;
+            font-size: 0.98rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .signup-link:hover {
+            color: #014B40;
+            text-decoration: underline;
+        }
+        .signup-error {
+            color: #c94c4c;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .signup-success {
+            color: #2E7D66;
+            font-size: 0.98rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <form class="signup-box" id="signupForm" autocomplete="off">
+        <div class="signup-title">회원가입</div>
+        <input type="text" class="signup-input" id="signupName" placeholder="이름" required>
+        <input type="text" class="signup-input" id="signupStudentId" placeholder="학번" maxlength="5" pattern="[0-9]{5}" required>
+        <input type="email" class="signup-input" id="signupEmail" placeholder="이메일" required>
+        <input type="password" class="signup-input" id="signupPassword" placeholder="비밀번호" required>
+        <input type="password" class="signup-input" id="signupPassword2" placeholder="비밀번호 확인" required>
+        <div class="signup-error" id="signupError" style="display:none;"></div>
+        <div class="signup-success" id="signupSuccess" style="display:none;"></div>
+        <button type="submit" class="signup-btn">회원가입</button>
+        <a href="login.html" class="signup-link">이미 계정이 있으신가요?</a>
+    </form>
+    <script>
+    // Firebase 설정 및 초기화
+    const firebaseConfig = {
+        apiKey: "AIzaSyAgUzWj1VMSOhTuYq5Y_-ln-1L_Foqd6aE",
+        authDomain: "wordup-4bce9.firebaseapp.com",
+        projectId: "wordup-4bce9",
+        storageBucket: "wordup-4bce9.appspot.com",
+        messagingSenderId: "541338870267",
+        appId: "1:541338870267:web:7fcf9d0c6e20a3e6e82b5e",
+        databaseURL: "https://wordup-4bce9-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    document.getElementById('signupForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value;
+        const studentId = document.getElementById('signupStudentId').value;
+        const email = document.getElementById('signupEmail').value;
+        const pw1 = document.getElementById('signupPassword').value;
+        const pw2 = document.getElementById('signupPassword2').value;
+        const errorDiv = document.getElementById('signupError');
+        const successDiv = document.getElementById('signupSuccess');
+        errorDiv.style.display = 'none';
+        successDiv.style.display = 'none';
+        if(!name.trim()) {
+            errorDiv.style.display = 'block';
+            errorDiv.innerText = '이름을 입력해 주세요.';
+            return;
+        }
+        if(!/^[0-9]{5}$/.test(studentId)) {
+            errorDiv.style.display = 'block';
+            errorDiv.innerText = '학번은 5자리 숫자로 입력해 주세요.';
+            return;
+        }
+        
+        // 학번 중복 체크
+        try {
+            const studentIdQuery = await db.collection('users').where('studentId', '==', studentId).get();
+            if (!studentIdQuery.empty) {
+                errorDiv.style.display = 'block';
+                errorDiv.innerText = '이미 등록된 학번입니다.';
+                return;
+            }
+        } catch (error) {
+            console.error('학번 중복 체크 오류:', error);
+        }
+        if(pw1 !== pw2) {
+            errorDiv.style.display = 'block';
+            errorDiv.innerText = '비밀번호가 일치하지 않습니다.';
+            return;
+        }
+        if(pw1.length < 6) {
+            errorDiv.style.display = 'block';
+            errorDiv.innerText = '비밀번호는 6자 이상이어야 합니다.';
+            return;
+        }
+        try {
+            // Firebase Auth 회원가입
+            const userCredential = await auth.createUserWithEmailAndPassword(email, pw1);
+            const user = userCredential.user;
+            
+            // 사용자 displayName 설정
+            await user.updateProfile({
+                displayName: name
+            });
+            
+            // Firestore에 사용자 정보 저장 (학번, 이름, 이메일 포함)
+            const userData = {
+                name: name.trim(),
+                studentId: studentId.trim(),
+                email: email.trim(),
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            
+            await db.collection('users').doc(user.uid).set(userData);
+            
+            console.log('회원가입 성공:', {
+                uid: user.uid,
+                name: name,
+                studentId: studentId,
+                email: email
+            });
+            
+            successDiv.style.display = 'block';
+            successDiv.innerText = '회원가입이 완료되었습니다! 로그인해 주세요.';
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        } catch (error) {
+            errorDiv.style.display = 'block';
+            if (error.code === 'auth/email-already-in-use') {
+                errorDiv.innerText = '이미 가입된 이메일입니다.';
+            } else if (error.code === 'auth/invalid-email') {
+                errorDiv.innerText = '이메일 형식이 올바르지 않습니다.';
+            } else {
+                errorDiv.innerText = '회원가입 중 오류가 발생했습니다.';
+            }
+        }
+    });
+    </script>
+</body>
+</html> 

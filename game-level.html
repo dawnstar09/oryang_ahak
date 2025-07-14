@@ -3,24 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>단어 게임 - 난이도 선택</title>
+    <title>단어 게임 레벨 - 오량 어학사전</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="game-level.css">
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
-    <nav class="banner">
-        <div class="logo">오량 어학사전</div>
-        <div class="nav-buttons">
-            <button class="nav-btn" onclick="location.href='index.html'">홈</button>
-            <button class="nav-btn">골든벨</button>
-            <button class="nav-btn" onclick="location.href='game-level.html'">단어 게임</button>
-            <button class="nav-btn" onclick="location.href='attendance.html'">출석체크</button>
-            <button class="nav-btn">어학사전</button>
+    <!-- Figma 스타일 상단 네비게이션 -->
+    <nav class="banner figma-banner">
+        <div class="logo figma-logo">
+            <img src="daeshin-logo.png" alt="대전대신고등학교 마크" class="school-logo">
+            오량 어학사전
         </div>
-        <button class="login-btn">로그인</button>
+        <div class="nav-buttons figma-nav">
+            <button class="nav-btn" onclick="window.location.href='index.html'">홈</button>
+            <button class="nav-btn" onclick="window.location.href='goldenbell.html'">골든벨</button>
+            <button class="nav-btn active" onclick="window.location.href='game-level.html'">단어 게임</button>
+            <button class="nav-btn" onclick="window.location.href='attendance.html'">출석체크</button>
+            <button class="nav-btn" onclick="window.location.href='dictionary.html'">어학사전</button>
+        </div>
+        <div class="welcome-message" id="welcomeMessage"></div>
+        <button class="login-btn figma-login" id="authBtn">로그인</button>
     </nav>
 
     <main class="game-level-container">
+        <div id="logoutSuccessMsg" style="display:none;position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#c94c4c;color:#fff;padding:0.8em 2em;border-radius:8px;font-size:1.1rem;z-index:2000;box-shadow:0 2px 8px rgba(44,125,102,0.12);font-weight:bold;">로그아웃이 되었습니다!</div>
         <div class="level-selection">
             <h2 class="level-title">게임의 난이도를 선택해 주세요</h2>
             
@@ -68,6 +78,71 @@
         </div>
     </main>
 
+    <script src="script.js"></script>
     <script src="game-level.js"></script>
+    <script>
+    // Firebase 설정 및 초기화 (중복 방지)
+    const firebaseConfig = {
+        apiKey: "AIzaSyAgUzWj1VMSOhTuYq5Y_-ln-1L_Foqd6aE",
+        authDomain: "wordup-4bce9.firebaseapp.com",
+        projectId: "wordup-4bce9",
+        storageBucket: "wordup-4bce9.appspot.com",
+        messagingSenderId: "541338870267",
+        appId: "1:541338870267:web:7fcf9d0c6e20a3e6e82b5e",
+        databaseURL: "https://wordup-4bce9-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // 로그아웃 성공 메시지 표시 함수
+    function showLogoutSuccess() {
+        const msg = document.getElementById('logoutSuccessMsg');
+        msg.style.display = 'block';
+        setTimeout(() => { msg.style.display = 'none'; }, 1500);
+    }
+
+    // Firebase 인증 상태 확인 및 버튼 업데이트
+    auth.onAuthStateChanged(function(user) {
+        const authBtn = document.getElementById('authBtn');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        if (!authBtn) return;
+        if (user) {
+            authBtn.textContent = '로그아웃';
+            authBtn.onclick = () => {
+                auth.signOut().then(() => {
+                    showLogoutSuccess();
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                }).catch((error) => {
+                    console.error('로그아웃 오류:', error);
+                });
+            };
+            // Firestore에서 사용자 이름 가져오기
+            if (welcomeMessage) {
+                db.collection('users').doc(user.uid).get().then((doc) => {
+                    if (doc.exists && doc.data().name) {
+                        welcomeMessage.textContent = `${doc.data().name}님 환영합니다!`;
+                    } else {
+                        const displayName = user.displayName || user.email.split('@')[0];
+                        welcomeMessage.textContent = `${displayName}님 환영합니다!`;
+                    }
+                    welcomeMessage.classList.add('show');
+                });
+            }
+        } else {
+            authBtn.textContent = '로그인';
+            authBtn.onclick = () => {
+                window.location.href = 'login.html';
+            };
+            if (welcomeMessage) {
+                welcomeMessage.classList.remove('show');
+            }
+        }
+    });
+    </script>
 </body>
 </html> 

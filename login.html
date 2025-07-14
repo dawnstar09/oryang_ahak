@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 - 오량 어학사전</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #f8faf8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-box {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(44, 125, 102, 0.10);
+            padding: 2.5rem 2rem 2rem 2rem;
+            max-width: 350px;
+            width: 100%;
+            text-align: center;
+            margin-left: -50px;
+        }
+        .login-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2E7D66;
+            margin-bottom: 1.5rem;
+        }
+        .login-input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1rem;
+            border: 1.5px solid #DFF0E9;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .login-input:focus {
+            border-color: #2E7D66;
+        }
+        .login-btn {
+            width: 100%;
+            background: #2E7D66;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.9rem 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            transition: background 0.2s;
+            text-align: left;
+            padding-left: 0.5rem;
+        }
+        .login-btn:hover {
+            background: #014B40;
+        }
+        .login-link {
+            color: #2E7D66;
+            font-size: 0.98rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .login-link:hover {
+            color: #014B40;
+            text-decoration: underline;
+        }
+        .login-error {
+            color: #c94c4c;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <form class="login-box" id="loginForm" autocomplete="off">
+        <div class="login-title">로그인</div>
+        <input type="email" class="login-input" id="email" placeholder="이메일" required>
+        <input type="password" class="login-input" id="password" placeholder="비밀번호" required>
+        <div class="login-error" id="loginError" style="display:none;"></div>
+        <button type="submit" class="login-btn">로그인</button>
+        <a href="signup.html" class="login-link">아직 회원이 아니신가요?</a>
+    </form>
+    <script>
+    // Firebase 설정 및 초기화
+    const firebaseConfig = {
+        apiKey: "AIzaSyAgUzWj1VMSOhTuYq5Y_-ln-1L_Foqd6aE",
+        authDomain: "wordup-4bce9.firebaseapp.com",
+        projectId: "wordup-4bce9",
+        storageBucket: "wordup-4bce9.appspot.com",
+        messagingSenderId: "541338870267",
+        appId: "1:541338870267:web:7fcf9d0c6e20a3e6e82b5e",
+        databaseURL: "https://wordup-4bce9-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const pw = document.getElementById('password').value;
+        const errorDiv = document.getElementById('loginError');
+        errorDiv.style.display = 'none';
+        
+        try {
+            // Firebase Auth 로그인
+            const userCredential = await auth.signInWithEmailAndPassword(email, pw);
+            const user = userCredential.user;
+            
+            // displayName이 설정되어 있지 않으면 Firestore에서 사용자 정보를 가져와서 설정
+            if (!user.displayName) {
+                try {
+                    const userDoc = await db.collection('users').doc(user.uid).get();
+                    if (userDoc.exists && userDoc.data().name) {
+                        await user.updateProfile({
+                            displayName: userDoc.data().name
+                        });
+                    }
+                } catch (error) {
+                    console.error('사용자 정보 가져오기 오류:', error);
+                }
+            }
+            
+            // 로그인 성공 시 홈으로 이동
+            window.location.href = 'index.html';
+        } catch (error) {
+            errorDiv.style.display = 'block';
+            if (error.code === 'auth/user-not-found') {
+                errorDiv.innerText = '등록되지 않은 이메일입니다.';
+            } else if (error.code === 'auth/wrong-password') {
+                errorDiv.innerText = '비밀번호가 올바르지 않습니다.';
+            } else if (error.code === 'auth/invalid-email') {
+                errorDiv.innerText = '이메일 형식이 올바르지 않습니다.';
+            } else {
+                errorDiv.innerText = '로그인 중 오류가 발생했습니다.';
+            }
+        }
+    });
+    </script>
+</body>
+</html>

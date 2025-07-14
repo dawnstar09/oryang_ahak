@@ -74,21 +74,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(200,255,200,0.7) 100%), url('./KakaoTalk_20250612_230125073.png') center center/cover no-repeat;
+    color: #234c1a;
     padding-top: 64px; /* 네비게이션 높이만큼 상단 여백 */
     position: relative;
 }
 
 .countdown-screen::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-    pointer-events: none;
+    background: none;
 }
 
 .countdown-content {
@@ -159,19 +152,25 @@ body {
 }
 
 .admin-button {
-    background: rgba(255,255,255,0.2);
-    border: 2px solid rgba(255,255,255,0.5);
-    color: white;
+    background: #2e7d32;
+    border: 2px solid #205723;
+    color: #fff;
     padding: 0.8rem 1.5rem;
     border-radius: 25px;
     font-size: 1rem;
     cursor: pointer;
     transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(46,125,50,0.18);
+    letter-spacing: 1px;
 }
 
 .admin-button:hover {
-    background: rgba(255,255,255,0.3);
-    transform: translateY(-2px);
+    background: #205723;
+    border-color: #133a1a;
+    color: #fff;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 4px 16px rgba(46,125,50,0.22);
 }
 
 /* 모달 스타일 */
@@ -243,8 +242,12 @@ body {
 
 /* 게임 화면 스타일 - 홈페이지와 동일한 배경 */
 .game-screen {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(200,255,200,0.7) 100%), url('./KakaoTalk_20250612_230125073.png') center center/cover no-repeat;
+    color: #234c1a;
     padding: 80px 0 32px 0; /* 상단 네비게이션 높이만큼 여백 */
     position: relative;
 }
@@ -252,12 +255,15 @@ body {
 .game-screen::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.2);
+    z-index: 0;
     pointer-events: none;
+}
+
+.game-screen > * {
+    position: relative;
+    z-index: 1;
 }
 
 .game-header {
@@ -505,38 +511,40 @@ body {
 .mode-card {
     background: rgba(255,255,255,0.95);
     border: 2px solid rgba(255,255,255,0.3);
-    border-radius: 12px;
-    padding: 2rem;
+    border-radius: 16px;
+    padding: 3rem;
     cursor: pointer;
     transition: all 0.3s ease;
-    max-width: 300px;
+    max-width: 400px;
+    min-width: 350px;
     text-align: center;
     box-shadow: 0 8px 32px rgba(0,0,0,0.1);
 }
 
 .mode-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.15);
     border-color: #007bff;
 }
 
 .mode-card h2 {
     color: #333;
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
 }
 
 .mode-card p {
     color: #666;
-    margin-bottom: 1.5rem;
-    line-height: 1.5;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
 }
 
 .mode-info {
     background: #e9ecef;
-    padding: 0.8rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 1rem;
     color: #495057;
 }
 
@@ -706,4 +714,65 @@ body {
         padding: 14px 28px;
         font-size: 1rem;
     }
+}
+
+/* 모드 선택 화면 */
+.goldenbell-select-area {
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.goldenbell-select-area h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #234c1a;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.mode-selection {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    border: none;
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 300px;
+    box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+    text-align: left;
+}
+
+.mode-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(76,175,80,0.4);
+    background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+}
+
+.mode-btn h3 {
+    font-size: 1.5rem;
+    margin: 0 0 1rem 0;
+    color: white;
+}
+
+.mode-btn p {
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+/* 게임 영역 */
+.game-area {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
 } 

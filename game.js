@@ -40,16 +40,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 타이머 시작
     function startTimer() {
-        startTime = Date.now();
-        timerInterval = setInterval(updateTimer, 1000);
+        console.log('타이머 시작 시도');
+        if (!startTime) {
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+            console.log('타이머 시작됨');
+            // 즉시 첫 번째 업데이트
+            updateTimer();
+        }
     }
 
     // 타이머 업데이트
     function updateTimer() {
-        const elapsed = Math.floor((Date.now() - startTime) / 1000);
-        const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
-        const seconds = (elapsed % 60).toString().padStart(2, '0');
-        document.querySelector('.timer').textContent = `${minutes}:${seconds}`;
+        console.log('타이머 업데이트 호출');
+        if (startTime) {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+            const seconds = (elapsed % 60).toString().padStart(2, '0');
+            const timerElement = document.querySelector('.timer');
+            console.log('타이머 요소:', timerElement);
+            console.log('시간:', `${minutes}:${seconds}`);
+            if (timerElement) {
+                timerElement.textContent = `${minutes}:${seconds}`;
+            }
+        }
     }
 
     // 빙고판 생성
@@ -147,27 +161,103 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 게임 클리어 애니메이션
+    function showGameClearAnimation() {
+        // 게임 컨테이너에 클리어 애니메이션 적용
+        const gameContainer = document.querySelector('.game-container');
+        gameContainer.classList.add('game-clear');
+
+        // 클리어 메시지 생성
+        const clearMessage = document.createElement('div');
+        clearMessage.className = 'clear-message';
+        clearMessage.innerHTML = `
+            <div>🎉 축하합니다! 🎉</div>
+            <div style="font-size: 1.2rem; margin-top: 0.5rem;">게임을 클리어하셨습니다!</div>
+            <button class="clear-exit-btn" onclick="window.location.href='game-level.html'">레벨 선택으로</button>
+        `;
+        document.body.appendChild(clearMessage);
+
+        // 컨페티 효과 생성
+        createConfetti();
+
+        // 3초 후 메시지 제거 (자동으로는 제거하지 않음)
+        // setTimeout(() => {
+        //     clearMessage.remove();
+        //     gameContainer.classList.remove('game-clear');
+        // }, 3000);
+    }
+
+    // 홈으로 이동하는 함수
+    function goHome() {
+        window.location.href = 'index.html';
+    }
+
+    // 게임 기록 저장
+    function saveGameRecord() {
+        if (startTime) {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            
+            // URL에서 난이도 가져오기
+            const urlParams = new URLSearchParams(window.location.search);
+            const level = urlParams.get('level') || 'easy';
+            
+            // 임시로 테스트 데이터 사용 (실제로는 로그인된 사용자 정보 사용)
+            const studentId = '2024001';
+            const name = '테스트 사용자';
+            
+            // 전역 함수 호출 (game-level.js에서 정의됨)
+            if (window.saveGameRecord) {
+                window.saveGameRecord(level, elapsed, studentId, name);
+            }
+        }
+    }
+
+    // 컨페티 효과 생성
+    function createConfetti() {
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+
+                // 애니메이션 완료 후 제거
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }, i * 100);
+        }
+    }
+
     // 셀 클릭 처리 (2번 방법: 잘못된 선택 시 자동 초기화)
     let firstCell = null;
     let secondCell = null;
 
     function handleCellClick(e) {
-        if (!startTime) startTimer();
         const cell = e.target;
         const size = currentConfig.size;
         // 이미 선택된 셀을 다시 누르면 무시
         if (cell.classList.contains('selected')) return;
+        
+        // 첫 번째 클릭 시 타이머 시작
+        if (!startTime) {
+            console.log('첫 번째 클릭 - 타이머 시작');
+            startTimer();
+        }
 
         // 첫 번째 셀 선택
         if (!firstCell) {
             firstCell = cell;
             cell.classList.add('selected');
+            cell.style.backgroundColor = '#2E7D66';
             return;
         }
         // 두 번째 셀 선택
         if (!secondCell) {
             secondCell = cell;
             cell.classList.add('selected');
+            cell.style.backgroundColor = '#2E7D66';
 
             // 두 셀의 인덱스 계산
             const idx1 = parseInt(firstCell.dataset.index);
@@ -182,12 +272,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // 가로, 세로, 대각선만 허용
             if (!((dr === 0 && dc !== 0) || (dr !== 0 && dc === 0) || (Math.abs(dr) === 1 && Math.abs(dc) === 1))) {
-                // 잘못된 경로: 선택 해제
-                firstCell.classList.remove('selected');
-                secondCell.classList.remove('selected');
-                firstCell = null;
-                secondCell = null;
-                return;
+                            // 잘못된 경로: 선택 해제
+            firstCell.classList.remove('selected');
+            secondCell.classList.remove('selected');
+            firstCell.style.backgroundColor = '';
+            secondCell.style.backgroundColor = '';
+            firstCell = null;
+            secondCell = null;
+            return;
             }
 
             // 경로상의 셀들 모으기
@@ -204,22 +296,36 @@ document.addEventListener('DOMContentLoaded', () => {
             // 의미에 있는 단어인지 확인
             const meaningElement = document.querySelector(`li[data-word="${selectedWord}"]`);
             if (meaningElement) {
-                // 정답: 빨간색, 의미 취소선
+                // 정답: 초록색, 의미 취소선
                 pathCells.forEach(cell => {
                     cell.classList.add('selected');
-                    cell.style.backgroundColor = '#ff6b6b';
+                    cell.style.backgroundColor = '#2E7D66';
                 });
-                meaningElement.classList.add('completed');
+                
+                // 단어 찾기 성공 애니메이션
+                meaningElement.classList.add('completed', 'word-found');
+                const meaningsList = document.querySelector('.meanings-list');
+                meaningsList.classList.add('list-shake');
+                
+                // 애니메이션 클래스 제거 (재실행을 위해)
+                setTimeout(() => {
+                    meaningElement.classList.remove('word-found');
+                    meaningsList.classList.remove('list-shake');
+                }, 600);
+                
                 completedWords.add(selectedWord);
                 // 게임 클리어 체크
                 if (completedWords.size === document.querySelectorAll('.meanings-list li').length) {
                     clearInterval(timerInterval);
-                    alert('축하합니다! 게임을 클리어하셨습니다!');
+                    saveGameRecord();
+                    showGameClearAnimation();
                 }
             } else {
                 // 오답: 선택 해제
                 firstCell.classList.remove('selected');
                 secondCell.classList.remove('selected');
+                firstCell.style.backgroundColor = '';
+                secondCell.style.backgroundColor = '';
             }
             // 상태 초기화
             firstCell = null;
@@ -229,4 +335,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 게임 시작
     createBingoBoard();
+    
+    // 게임 로드 시 타이머 초기화
+    const timerElement = document.querySelector('.timer');
+    console.log('게임 로드 - 타이머 요소:', timerElement);
+    if (timerElement) {
+        timerElement.textContent = '00:00';
+        console.log('타이머 초기화 완료');
+    } else {
+        console.log('타이머 요소를 찾을 수 없음');
+    }
 }); 

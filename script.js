@@ -1,3 +1,90 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Firebase 설정 및 초기화
+const firebaseConfig = {
+    apiKey: "AIzaSyAgUzWj1VMSOhTuYq5Y_-ln-1L_Foqd6aE",
+    authDomain: "wordup-4bce9.firebaseapp.com",
+    projectId: "wordup-4bce9",
+    storageBucket: "wordup-4bce9.appspot.com",
+    messagingSenderId: "541338870267",
+    appId: "1:541338870267:web:7fcf9d0c6e20a3e6e82b5e",
+    databaseURL: "https://wordup-4bce9-default-rtdb.asia-southeast1.firebasedatabase.app/"
+};
+
+// Firebase 초기화
+if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // 로그인 상태 변경 감지
+    auth.onAuthStateChanged((user) => {
+        updateLoginButton(user);
+    });
+}
+
+// 로그인/로그아웃 버튼 업데이트
+function updateLoginButton(user) {
+    const loginBtn = document.querySelector('.login-btn');
+    if (!loginBtn) return;
+
+    if (user) {
+        // 로그인된 상태
+        loginBtn.textContent = '로그아웃';
+        loginBtn.onclick = () => {
+            firebase.auth().signOut().then(() => {
+                showMessage('로그아웃이 되었습니다!');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }).catch((error) => {
+                console.error('로그아웃 오류:', error);
+            });
+        };
+    } else {
+        // 로그인되지 않은 상태
+        loginBtn.textContent = '로그인';
+        loginBtn.onclick = () => {
+            window.location.href = 'login.html';
+        };
+    }
+}
+
+// 메시지 표시 함수
+function showMessage(message) {
+    // 기존 메시지 제거
+    const existingMessage = document.querySelector('.auth-message');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
+
+    // 새 메시지 생성
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'auth-message';
+    messageDiv.textContent = message;
+    messageDiv.style.cssText = `
+        position: fixed;
+        top: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2E7D66;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: bold;
+        z-index: 10000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    `;
+
+    document.body.appendChild(messageDiv);
+
+    // 1.5초 후 메시지 제거
+    setTimeout(() => {
+        messageDiv.remove();
+    }, 1500);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // Figma 카드 뒤집기 기능
     const cards = document.querySelectorAll('.figma-card');
@@ -6,161 +93,16 @@ document.addEventListener('DOMContentLoaded', () => {
             card.classList.toggle('flipped');
         });
     });
-    
-    // 로그인 상태 확인 및 UI 업데이트
-    checkLoginStatus();
-    
-    // 모달 외부 클릭 시 닫기
-    const loginModal = document.getElementById('login-modal');
-    if (loginModal) {
-        loginModal.addEventListener('click', (e) => {
-            if (e.target === loginModal) {
-                closeLoginModal();
-            }
-        });
+
+    // URL 해시 확인 (로그인 페이지에서 리다이렉트된 경우)
+    if (window.location.hash === '#login') {
+        showMessage('로그인이 되었습니다!');
+        // 해시 제거
+        history.replaceState(null, null, window.location.pathname);
     }
-    
-    // ESC 키로 모달 닫기
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeLoginModal();
-        }
-    });
 });
 
-// 로그인 상태 확인
-function checkLoginStatus() {
-    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-    const loginBtn = document.querySelector('.login-btn');
-    
-    if (loginBtn) {
-        if (isLoggedIn) {
-            loginBtn.textContent = '로그아웃';
-            loginBtn.onclick = logout;
-        } else {
-            loginBtn.textContent = '로그인';
-            loginBtn.onclick = showLoginModal;
-        }
-    }
-    
-    return isLoggedIn;
-}
-
-// 로그인 모달 표시
-function showLoginModal() {
-    const modal = document.getElementById('login-modal');
-    if (modal) {
-        modal.style.display = 'block';
-        document.body.style.overflow = 'hidden'; // 스크롤 방지
-    }
-}
-
-// 로그인 모달 닫기
-function closeLoginModal() {
-    const modal = document.getElementById('login-modal');
-    if (modal) {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto'; // 스크롤 복원
-    }
-}
-
-// 구글 로그인 처리
-function googleLogin() {
-    // 로딩 상태 표시
-    const loginBtn = document.querySelector('.google-login-btn');
-    const originalText = loginBtn.innerHTML;
-    loginBtn.innerHTML = '<div class="loading-spinner"></div> 로그인 중...';
-    loginBtn.disabled = true;
-    
-    // 구글 로그인 시뮬레이션 (실제 구현 시에는 Google OAuth API 사용)
-    setTimeout(() => {
-        // 로그인 성공 시뮬레이션
-        alert('구글 로그인이 완료되었습니다! 🎉\n\n실제 구현 시에는 Google OAuth 2.0을 사용하여 인증을 처리합니다.');
-        
-        // 로그인 상태 저장
-        localStorage.setItem('isLoggedIn', 'true');
-        localStorage.setItem('userEmail', 'user@example.com'); // 실제로는 구글에서 받은 이메일
-        
-        // 로그인 버튼 텍스트 변경
-        const loginBtnNav = document.querySelector('.login-btn');
-        if (loginBtnNav) {
-            loginBtnNav.textContent = '로그아웃';
-            loginBtnNav.onclick = logout;
-        }
-        
-        // 모달 닫기
-        closeLoginModal();
-        
-        // 버튼 원래 상태로 복원
-        loginBtn.innerHTML = originalText;
-        loginBtn.disabled = false;
-        
-    }, 2000);
-}
-
-// 로그아웃 처리
-function logout() {
-    if (confirm('로그아웃하시겠습니까?')) {
-        // 로그인 상태 제거
-        localStorage.removeItem('isLoggedIn');
-        localStorage.removeItem('userEmail');
-        
-        const loginBtnNav = document.querySelector('.login-btn');
-        if (loginBtnNav) {
-            loginBtnNav.textContent = '로그인';
-            loginBtn.onclick = showLoginModal;
-        }
-        alert('로그아웃되었습니다.');
-        
-        // 현재 페이지가 보호된 페이지라면 로그인 화면으로 리다이렉트
-        if (isProtectedPage()) {
-            showLoginRequiredScreen();
-        }
-    }
-}
-
-// 보호된 페이지인지 확인
-function isProtectedPage() {
-    const currentPage = window.location.pathname;
-    const protectedPages = ['/goldenbell.html', '/game-level.html', '/attendance.html'];
-    return protectedPages.some(page => currentPage.includes(page));
-}
-
-// 로그인 필요 화면 표시
-function showLoginRequiredScreen() {
-    const mainContent = document.querySelector('main') || document.body;
-    mainContent.innerHTML = `
-        <div class="login-required-container">
-            <div class="login-required-content">
-                <div class="login-required-icon">🔒</div>
-                <h1 class="login-required-title">로그인이 필요합니다</h1>
-                <p class="login-required-description">
-                    이 페이지를 이용하려면 로그인이 필요합니다.<br>
-                    아래 버튼을 클릭하여 로그인해주세요.
-                </p>
-                <button class="login-required-btn" onclick="showLoginModal()">
-                    로그인하기
-                </button>
-            </div>
-        </div>
-    `;
-}
-
-// 페이지 로드 시 인증 확인
-function checkAuthentication() {
-    if (isProtectedPage() && !checkLoginStatus()) {
-        showLoginRequiredScreen();
-        return false;
-    }
-    return true;
-}
-
-// 페이지 이동 시 인증 확인
+// 페이지 이동 함수
 function navigateWithAuth(url) {
-    if (checkLoginStatus()) {
-        window.location.href = url;
-    } else {
-        showLoginRequiredScreen();
-        showLoginModal();
-    }
+    window.location.href = url;
 } 
