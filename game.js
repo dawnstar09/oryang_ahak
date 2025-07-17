@@ -25,8 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { word: '소외감', meaning: '남에게 따돌림을 당하여 멀어진 듯한 느낌' },
         { word: '고라니', meaning: '한국분포하는 사슴과 중 하나로, 소목 사슴과에 속한다' },
         { word: '감나무', meaning: '감이 열리는 나무' },
-        { word: '정재욱', meaning: '10반 개고트' },
-        { word: '고진용', meaning: '일베' },
+        { word: '플컴', meaning: '대신고 PT톤 운영 동아리' },
+        { word: '선혜쌤', meaning: '6반 고양이 오너' },
         { word: '강원우', meaning: '10반 1번이자 불쌍한 기숙사생' }
     ];
 
