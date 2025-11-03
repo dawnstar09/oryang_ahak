@@ -1,0 +1,187 @@
+.dictionaryContainer {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.searchSection {
+  margin-bottom: 2rem;
+}
+
+.searchBox {
+  display: flex;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.searchBox input {
+  flex: 1;
+  padding: 0.9rem 1.2rem;
+  border: 1.5px solid #DFF0E9;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.searchBox input:focus {
+  border-color: #2E7D66;
+}
+
+.searchBox button {
+  background: #2E7D66;
+  color: #fff;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.searchBox button:hover {
+  background: #014B40;
+}
+
+.filterSection {
+  margin-bottom: 2rem;
+}
+
+.filterButtons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filterButtons button {
+  background: #fff;
+  border: 1.5px solid #DFF0E9;
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filterButtons button:hover,
+.filterButtons button.active {
+  background: #2E7D66;
+  color: #fff;
+  border-color: #2E7D66;
+}
+
+.dictionaryContent {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.wordList {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+  max-height: 700px;
+  overflow-y: auto;
+}
+
+.wordListHeader {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #DFF0E9;
+}
+
+.wordListHeader h2 {
+  color: #2E7D66;
+  font-size: 1.3rem;
+}
+
+.wordListHeader span {
+  font-size: 0.95rem;
+  color: #999;
+  font-weight: normal;
+  margin-left: 0.5rem;
+}
+
+.wordList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wordList li {
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.3rem;
+  background: #f8faf8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.wordList li:hover {
+  background: #DFF0E9;
+  color: #2E7D66;
+}
+
+.wordList li.active {
+  background: #2E7D66;
+  color: #fff;
+}
+
+.wordDetail {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+  min-height: 700px;
+}
+
+.wordDetail h2 {
+  color: #2E7D66;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #DFF0E9;
+}
+
+.wordDetailContent h3 {
+  font-size: 2rem;
+  color: #2E7D66;
+  margin-bottom: 2rem;
+}
+
+.wordDetailContent p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.wordDetailContent strong {
+  color: #2E7D66;
+  font-weight: bold;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  color: #999;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 1024px) {
+  .dictionaryContent {
+    grid-template-columns: 1fr;
+  }
+  
+  .wordList {
+    max-height: 400px;
+  }
+}

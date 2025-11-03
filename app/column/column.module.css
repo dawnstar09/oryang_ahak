@@ -1,0 +1,137 @@
+.columnContainer {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.columnContainer h1 {
+  font-size: 2.5rem;
+  color: #2E7D66;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+}
+
+.columnGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.columnCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.columnCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 24px rgba(44, 125, 102, 0.18);
+}
+
+.columnCard h3 {
+  font-size: 1.5rem;
+  color: #2E7D66;
+  margin-bottom: 1rem;
+}
+
+.columnCard p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #999;
+  padding-top: 1rem;
+  border-top: 1px solid #DFF0E9;
+}
+
+.columnDetail {
+  background: #fff;
+  border-radius: 16px;
+  padding: 3rem;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+}
+
+.backBtn {
+  background: #f8faf8;
+  border: 1px solid #DFF0E9;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #2E7D66;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  transition: all 0.2s;
+}
+
+.backBtn:hover {
+  background: #DFF0E9;
+}
+
+.columnDetail article h2 {
+  font-size: 2.5rem;
+  color: #2E7D66;
+  margin-bottom: 1rem;
+}
+
+.meta {
+  display: flex;
+  gap: 2rem;
+  font-size: 1rem;
+  color: #999;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #DFF0E9;
+}
+
+.content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+  white-space: pre-wrap;
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem;
+  color: #999;
+  font-size: 1.2rem;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+  font-size: 1.5rem;
+  color: #2E7D66;
+}
+
+@media (max-width: 768px) {
+  .columnGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .columnDetail {
+    padding: 1.5rem;
+  }
+  
+  .columnDetail article h2 {
+    font-size: 1.8rem;
+  }
+}

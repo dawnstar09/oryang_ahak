@@ -1,0 +1,106 @@
+.gameContainer {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.levelSelect {
+  text-align: center;
+  padding: 3rem;
+}
+
+.levelSelect h2 {
+  font-size: 2rem;
+  color: #2E7D66;
+  margin-bottom: 2rem;
+}
+
+.levelButtons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.levelButtons button {
+  background: #2E7D66;
+  color: #fff;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.levelButtons button:hover {
+  background: #014B40;
+}
+
+.gameContent {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+}
+
+.timer {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2E7D66;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(44, 125, 102, 0.1);
+}
+
+.bingoBoard {
+  display: grid;
+  gap: 0.5rem;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+}
+
+.bingoBoard.easy {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.bingoBoard.medium {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.bingoBoard.hard {
+  grid-template-columns: repeat(9, 1fr);
+}
+
+.wordMeanings {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+}
+
+.wordMeanings h3 {
+  color: #2E7D66;
+  margin-bottom: 1rem;
+}
+
+.wordMeanings ul {
+  list-style: none;
+  padding: 0;
+}
+
+.wordMeanings li {
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  background: #f8faf8;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.wordMeanings li:hover {
+  background: #DFF0E9;
+}

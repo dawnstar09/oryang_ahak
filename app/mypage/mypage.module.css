@@ -1,0 +1,125 @@
+.mypageContainer {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mypageContainer h1 {
+  font-size: 2.5rem;
+  color: #2E7D66;
+  margin-bottom: 2rem;
+}
+
+.profileSection {
+  margin-bottom: 3rem;
+}
+
+.profileCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+}
+
+.profileCard h2 {
+  font-size: 1.8rem;
+  color: #2E7D66;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #DFF0E9;
+}
+
+.infoRow {
+  display: flex;
+  padding: 1rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.infoRow:last-child {
+  border-bottom: none;
+}
+
+.label {
+  flex: 0 0 150px;
+  font-weight: bold;
+  color: #666;
+}
+
+.value {
+  flex: 1;
+  color: #333;
+}
+
+.points {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2E7D66;
+}
+
+.purchaseSection,
+.attendanceSection {
+  margin-bottom: 3rem;
+}
+
+.purchaseSection h2,
+.attendanceSection h2 {
+  font-size: 1.8rem;
+  color: #2E7D66;
+  margin-bottom: 1.5rem;
+}
+
+.purchaseList {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+}
+
+.purchaseItem {
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+  background: #f8faf8;
+  border-radius: 8px;
+  border-left: 4px solid #2E7D66;
+}
+
+.attendanceGrid {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 1rem;
+}
+
+.attendanceDay {
+  background: #2E7D66;
+  color: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 3rem;
+  color: #999;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .infoRow {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .label {
+    flex: initial;
+  }
+  
+  .attendanceGrid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+}

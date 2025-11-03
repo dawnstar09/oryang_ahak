@@ -1,0 +1,250 @@
+/* 기존 styles.css 내용을 가져옵니다 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #f8faf8;
+  color: #333;
+}
+
+/* Figma 스타일 상단 네비게이션 */
+.banner.figma-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 2rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(44, 125, 102, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo.figma-logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2E7D66;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.school-logo {
+  height: 38px;
+  vertical-align: middle;
+}
+
+.nav-buttons.figma-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.nav-btn:hover {
+  background: #f0f7f5;
+  color: #2E7D66;
+}
+
+.nav-btn.active {
+  background: #2E7D66;
+  color: #fff;
+}
+
+.welcome-message {
+  font-size: 1rem;
+  color: #2E7D66;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.welcome-message.show {
+  opacity: 1;
+}
+
+.login-btn.figma-login {
+  background: #2E7D66;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.login-btn.figma-login:hover {
+  background: #014B40;
+}
+
+/* Main content styling */
+main {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Figma 스타일 메인 화면 */
+.figma-main-bg {
+  background: linear-gradient(135deg, #f8faf8 0%, #e8f4f0 100%);
+  min-height: calc(100vh - 70px);
+  padding: 3rem 2rem;
+}
+
+.figma-title-area {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.figma-live-box {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.figma-live-btn {
+  background: #fff;
+  border: 1px solid #DFF0E9;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.figma-live-btn.active {
+  background: #2E7D66;
+  color: #fff;
+  border-color: #2E7D66;
+}
+
+.figma-main-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #2E7D66;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subtitle-line {
+  color: #014B40;
+}
+
+.figma-today-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2E7D66;
+  margin-top: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.figma-hint {
+  font-size: 0.95rem;
+  color: #999;
+  margin-bottom: 2rem;
+}
+
+/* 카드 컨테이너 */
+.figma-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.figma-card {
+  background: transparent;
+  perspective: 1000px;
+  height: 200px;
+  cursor: pointer;
+}
+
+.figma-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.figma-card:hover .figma-card-inner,
+.figma-card.flipped .figma-card-inner {
+  transform: rotateY(180deg);
+}
+
+.figma-card-front,
+.figma-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: 0 4px 16px rgba(44, 125, 102, 0.12);
+}
+
+.figma-card-front {
+  background: #fff;
+  color: #2E7D66;
+}
+
+.figma-card-back {
+  background: #2E7D66;
+  color: #fff;
+  transform: rotateY(180deg);
+}
+
+.figma-card-meaning {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .figma-main-title {
+    font-size: 2rem;
+  }
+  
+  .figma-cards-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-buttons.figma-nav {
+    flex-wrap: wrap;
+  }
+}
